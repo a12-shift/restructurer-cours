@@ -30,6 +30,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Tester le contrôle des repères
+        run: node --test tests/controle.test.mjs
+
       - name: Construire le zip
         run: python tools/build_zip.py
 
