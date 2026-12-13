@@ -1,0 +1,33 @@
+name: Quelque chose ne marche pas
+description: Une erreur dans Word, une idée perdue, une mise en forme cassée
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Le [dépannage](https://github.com/a12-shift/restructurer-cours/blob/main/docs/depannage.md) répond aux problèmes les plus courants.
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que s'est-il passé ?
+      description: Ce que vous avez demandé, ce que vous attendiez et ce que vous avez obtenu. Copiez le message d'erreur s'il y en a un.
+    validations:
+      required: true
+  - type: textarea
+    id: extrait
+    attributes:
+      label: Extrait du cours
+      description: Quelques lignes suffisent. Retirez les noms et les données personnelles, cette page est publique.
+  - type: input
+    id: version
+    attributes:
+      label: Version du skill
+      placeholder: "1.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: word
+    attributes:
+      label: Word
+      options: [Windows, Mac, Web]
+    validations:
+      required: true

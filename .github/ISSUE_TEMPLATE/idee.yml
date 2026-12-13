@@ -1,0 +1,11 @@
+name: Une idée
+description: Une amélioration, un cas que le skill ne gère pas
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Qu'aimeriez-vous que le skill fasse ?
+      description: Décrivez la situation de départ et le résultat voulu, avec un court exemple si possible.
+    validations:
+      required: true
