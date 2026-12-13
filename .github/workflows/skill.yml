@@ -30,8 +30,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Tester le contrôle des repères
-        run: node --test tests/controle.test.mjs
+      - name: Tester les fonctions du skill
+        run: node --test
 
       - name: Construire le zip
         run: python tools/build_zip.py
@@ -51,10 +51,22 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+      - name: Extraire les notes de version
+        env:
+          VERSION: ${{ steps.props.outputs.version }}
+        run: |
+          awk -v titre="## $VERSION " '/^## / { dedans = index($0 " ", titre) == 1; next } dedans' CHANGELOG.md > dist/notes.md
+          if ! grep -q '[^[:space:]]' dist/notes.md; then
+            echo "::error file=CHANGELOG.md::Aucune section pour la version $VERSION"
+            exit 1
+          fi
+
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ env.SKILL_NAME }}
-          path: dist/${{ env.SKILL_NAME }}.zip
+          path: |
+            dist/${{ env.SKILL_NAME }}.zip
+            dist/notes.md
           if-no-files-found: error
 
   release:
@@ -80,10 +92,10 @@ jobs:
             echo "::warning file=SKILL.md::La release $TAG existe déjà : le zip téléchargeable n'a pas changé. Augmentez metadata.version dans SKILL.md pour publier une nouvelle version."
             exit 0
           fi
+          printf '\n---\n\n%s\n' "Pour l'installer : téléchargez **$SKILL_NAME.zip** ci-dessous et importez-le, sans le décompresser, dans [claude.ai › Customize › Skills](https://claude.ai/customize/skills). Pour remplacer une version déjà installée, supprimez d'abord l'ancienne. [Guide complet](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/installation.md)" >> notes.md
           gh release create "$TAG" "$SKILL_NAME.zip" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "$SKILL_NAME $TAG" \
             --latest \
-            --generate-notes \
-            --notes "Téléchargez **$SKILL_NAME.zip** ci-dessous et importez-le, sans le décompresser, dans [claude.ai › Customize › Skills](https://claude.ai/customize/skills). Pour remplacer une version déjà installée, supprimez d'abord l'ancienne. Guide complet : [README](https://github.com/$GITHUB_REPOSITORY#readme)."
+            --notes-file notes.md
