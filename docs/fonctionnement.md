@@ -15,6 +15,14 @@ Un repère est un nombre, une date, un nom propre, un sigle ou une citation. Le 
 
 Ce contrôle ne voit pas une idée qui ne contient aucun repère. Si le nouveau texte fait moins de 90 % des mots de l'ancien, le skill le signale et cherche l'oubli.
 
+## La correction des faits
+
+Une date mal notée ou un nom mal entendu se retrouve facilement dans une copie. Quand un fait lui paraît faux (date, prénom, nom, titre d'œuvre, lieu, chiffre), le skill le cherche sur le web. Il le corrige si deux sources fiables disent la même chose, y compris dans un titre, et cite dans le chat l'ancienne version, la nouvelle et la source.
+
+Il laisse votre texte et vous prévient quand les sources se contredisent, quand il ne trouve rien ou quand l'erreur est dans une citation. Même chose si la recherche web n'est pas disponible sur votre compte. Seul le fait à vérifier part dans la recherche, pas vos notes.
+
+Votre professeur a pu donner la date d'une traduction ou d'une réédition. En cas de désaccord avec le cours, c'est la version du cours qui compte pour l'examen : relisez les corrections signalées.
+
 ## Le repérage des passages d'IA
 
 Si vous joignez une version plus ancienne du cours, le skill la compare au texte actuel et liste ce qui a été perdu ou ajouté. Les définitions et les citations reprennent alors votre formulation.
@@ -34,4 +42,4 @@ J'ai choisi les indices sur ces mêmes cours : sur d'autres, les résultats sero
 
 ## Les outils utilisés
 
-Dans Word, le skill passe par les outils du complément Claude : `read_doc_section`, `search_doc_text`, `execute_office_js`, `verify_doc`, `verify_doc_visual` et `ask_user_question`. Toutes les instructions sont dans [`SKILL.md`](../SKILL.md).
+Dans Word, le skill passe par les outils du complément Claude : `read_doc_section`, `search_doc_text`, `execute_office_js`, `web_search`, `web_fetch`, `verify_doc`, `verify_doc_visual` et `ask_user_question`. Toutes les instructions sont dans [`SKILL.md`](../SKILL.md).

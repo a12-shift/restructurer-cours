@@ -23,14 +23,14 @@ Sur cet exemple, les 15 repères des notes (noms, dates, chiffres) sont tous dan
 
 ## Ce qu'il fait
 
-Vous sélectionnez une partie de votre cours dans Word, ou vous la nommez (« la séance 4 »). Claude lit vos notes, rapproche les phrases qui parlent du même sujet, ajoute des sous-titres et des puces, et corrige la langue. Avant d'effacer l'ancien texte, il compare les deux versions : chaque nom, date, chiffre et citation doit s'y retrouver.
+Vous sélectionnez une partie de votre cours dans Word, ou vous la nommez (« la séance 4 »). Claude lit vos notes, rapproche les phrases qui parlent du même sujet, ajoute des sous-titres et des puces, et corrige la langue. Si une date, un prénom ou un nom lui paraît faux, il cherche sur le web, corrige et vous donne la source dans le chat. Avant d'effacer l'ancien texte, il compare les deux versions : chaque nom, date, chiffre et citation doit s'y retrouver.
 
 Ce qu'il ne fait jamais :
 
 - raccourcir vos notes ou en faire un résumé ;
 - ajouter une information qui n'y est pas ;
-- changer le texte de vos titres, les définitions ou les citations ;
-- corriger un fait en silence : s'il a un doute sur une date, il vous le dit dans le chat et laisse la vôtre.
+- reformuler vos titres, les définitions ou les citations ;
+- corriger un fait de mémoire : s'il ne trouve pas deux sources d'accord, il laisse votre version et vous le signale.
 
 Les tableaux, images, notes de bas de page et liens restent en place.
 

@@ -76,6 +76,11 @@ test("un fait inventé par la réécriture est signalé", () => {
   assert.deepEqual(controle(ancien, brodee).ajoutes, ["Stück", "1935", "Dresde"]);
 });
 
+test("un fait corrigé apparaît des deux côtés, pour être cité avec sa source", () => {
+  const r = controle("Le livre de Victore Klemperer, LTI, paraît en 1847.", "Le livre de Victor Klemperer, LTI, paraît en 1947.");
+  assert.deepEqual([r.manquants, r.ajoutes], [["1847", "Victore"], ["1947", "Victor"]]);
+});
+
 test("un nombre perdu n'est pas masqué par un nombre plus long", () => {
   assert.deepEqual(controle("Cela concerne 26 % des lecteurs, en 1926.", "En 1926, des lecteurs.").manquants, ["26"]);
 });

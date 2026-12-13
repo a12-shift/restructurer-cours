@@ -1,9 +1,9 @@
 ---
 name: restructurer-cours
-description: "Restructure une partie de cours dans Word (la sélection, ou une séance ou un chapitre désigné par son titre) : sous-titres, puces, gras et italique, langue et typographie corrigées, sans supprimer aucune idée, sans raccourcir et sans changer le texte des titres existants. Repère aussi ce qu'une IA (ChatGPT, Claude, Copilot…) a déjà changé, ajouté ou perdu dans le cours. À utiliser dès qu'on demande de restructurer, réorganiser, réécrire, refaire, mettre au propre ou mettre en page une partie, une séance ou un chapitre de cours ou de notes, ou de vérifier ce qu'une IA y a modifié, même sans nommer le skill. Pas pour résumer ni pour faire une fiche de révision : le texte n'est jamais raccourci."
+description: "Restructure une partie de cours dans Word (la sélection, ou une séance ou un chapitre désigné par son titre) : sous-titres, puces, gras et italique, langue et typographie corrigées, dates et noms faux corrigés après une recherche, sans supprimer aucune idée ni raccourcir. Repère aussi ce qu'une IA (ChatGPT, Claude, Copilot…) a déjà changé, ajouté ou perdu dans le cours. À utiliser dès qu'on demande de restructurer, réorganiser, réécrire, refaire, mettre au propre ou mettre en page une partie, une séance ou un chapitre de cours ou de notes, ou de vérifier ce qu'une IA y a modifié, même sans nommer le skill. Pas pour résumer ni pour faire une fiche de révision : le texte n'est jamais raccourci."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 ## When to use
@@ -18,6 +18,7 @@ Ce skill s'appuie sur les outils du complément Claude pour Word :
 - `read_doc_section` pour lire une partie par son titre, avec `include_formatting: true` pour voir ses styles ;
 - `search_doc_text` pour retrouver un titre ou vérifier qu'un texte a disparu ;
 - `execute_office_js` pour poser les signets, repérer les traces d'IA, insérer, copier et supprimer ;
+- `web_search`, et `web_fetch` pour ouvrir une page, pour vérifier une date, un nom ou un chiffre douteux avant de le corriger ;
 - `verify_doc` pour un contrôle rapide des styles et des listes, `verify_doc_visual` pour le rendu (indisponible dans Word pour le web) ;
 - `ask_user_question` pour lever une ambiguïté.
 
@@ -34,12 +35,13 @@ Hors de Word, ces outils n'existent pas : le dire à l'utilisateur. Si un fichie
 La partie ciblée est réécrite et réorganisée dans le document :
 - **aucune idée n'est supprimée** et le texte n'est pas raccourci ;
 - les définitions, citations, formules et termes techniques gardent la formulation du cours, celle que l'examen attend, et non celle d'une IA passée avant ;
-- le texte des titres existants ne change pas ;
+- les dates, noms, titres d'œuvres et chiffres faux sont corrigés, chacun après une recherche, jamais de mémoire ;
+- le texte des titres existants ne change pas, sauf pour corriger une de ces erreurs ;
 - des sous-titres structurent la partie ;
 - les énumérations sont en puces, les définitions et notions clés en **gras**, les noms propres, dates, titres d'œuvres et mots étrangers en *italique* ;
 - la langue est corrigée dans un registre académique, sans emoji ;
 - les tableaux, images, notes de bas de page, liens et citations bibliographiques sont conservés ;
-- rien n'est ajouté qui ne figure dans les notes ; les corrections incertaines et les faits douteux sont signalés dans le chat ;
+- rien n'est ajouté qui ne figure dans les notes ; chaque correction de fait est citée dans le chat avec sa source, et ce qui n'a pas pu être vérifié y est signalé ;
 - **le fichier ne garde aucune trace du travail** : ni signet, ni commentaire, ni propriété, ni partie XML, ni texte masqué, ni caractère invisible. Tout ce qui concerne le travail se dit dans le chat.
 
 ## Steps
@@ -92,8 +94,14 @@ Sans texte d'avant, si `tracesIA` signale la cible, demander une fois par conver
 - Énumérations en puces : un fragment introduit par « : » commence par une minuscule et finit par « ; », la dernière puce par « . » ; une phrase complète garde sa majuscule et son point.
 - Gras pour la notion définie ou le concept clé, à sa première apparition dans la sous-partie, jamais pour une phrase entière. Italique pour les noms propres, dates, titres d'œuvres, mots étrangers (*Stück*) et locutions latines.
 - **Rule :** écrire comme les notes, avec leur vocabulaire et leur niveau de langue, pas comme un chatbot : pas de phrase qui annonce ou résume (« Il est important de noter que », « En somme »), pas d'étiquette en gras devant chaque puce, pas de tiret long entre deux propositions, pas de liste de trois pour faire nombre, pas de majuscule à chaque mot d'un sous-titre. Une phrase qui n'apporte rien de plus que les notes ne s'écrit pas.
-- **Rule :** ne jamais modifier le texte d'un titre existant, sauf un sous-titre créé par ce skill dans la même conversation ; signaler plutôt les erreurs qu'on y voit (ex. « LTI (1847) » au lieu de 1947). Un faux titre (paragraphe court en gras, sans point final, qui sert de titre) garde son texte mais reçoit le style de titre du niveau adapté ; le signaler.
-- **Rule :** ne rien ajouter qui ne figure dans les notes. Un fait douteux (date, chiffre, attribution) reste tel quel dans le document et se signale dans le chat avec la correction probable. Un mot visiblement mal entendu se corrige et se signale (« des schtuk » → *Stück*). L'auteur probable d'une idée peut se suggérer dans le chat, jamais dans le document.
+- **Rule :** ne jamais modifier le texte d'un titre existant, sauf un sous-titre créé par ce skill dans la même conversation ou une erreur de fait vérifiée (règle suivante). Un faux titre (paragraphe court en gras, sans point final, qui sert de titre) garde son texte mais reçoit le style de titre du niveau adapté ; le signaler.
+- **Rule :** corriger les erreurs de fait, après vérification. Relever dans la cible et dans ses titres les dates, prénoms, noms de famille, titres d'œuvres, lieux, sigles, chiffres et attributions qui semblent faux, mal orthographiés ou contradictoires d'un passage à l'autre. Au moindre doute, chercher avec `web_search` ; la mémoire sert à douter, jamais à corriger.
+  - Corriger dans le document si deux sources fiables et indépendantes concordent (bibliothèque nationale, éditeur, université, institution, encyclopédie, article scientifique). Ne changer que l'élément faux, puis le citer dans le compte rendu avec la source.
+  - Vérifier d'abord de quoi parle la note : une date peut être celle de la traduction, d'une réédition ou de l'enquête, et non de la première parution. Si elle est juste en ce sens, ne pas y toucher.
+  - Sources en désaccord, rien de concluant, ou `web_search` indisponible : laisser tel quel et le signaler, sans proposer de correction comme certaine.
+  - Dans une citation entre guillemets, ne rien corriger : signaler. Une thèse ou une interprétation du professeur n'est pas une erreur de fait.
+  - Ne mettre dans la requête que le fait à vérifier, jamais un passage des notes ni un nom d'étudiant ou de professeur.
+- **Rule :** ne rien ajouter qui ne figure dans les notes : la recherche corrige, elle n'enrichit pas. Un mot visiblement mal entendu se corrige et se signale (« des schtuk » → *Stück*). L'auteur probable d'une idée peut se suggérer dans le chat, jamais dans le document.
 - Pour une partie longue (plus de trois sous-parties), annoncer le plan dans le chat avant d'écrire, une ligne par sous-titre.
 **Done when:** chaque paragraphe d'origine a sa place dans le plan.
 
@@ -113,7 +121,7 @@ Sans texte d'avant, si `tracesIA` signale la cible, demander une fois par conver
   - tableaux, images, équations, champs (citations Zotero, renvois) et contrôles de contenu : ne pas les réécrire ; les copier tels quels à leur place dans le nouveau plan avec `getOoxml()` puis `insertOoxml(…, "After")` sur `getRange("Whole")` du paragraphe précédent, puis relire la zone et retirer le paragraphe vide qu'`insertOoxml` ajoute parfois ;
   - commentaires : la suppression de l'ancien contenu les effacerait ; demander avant de continuer.
 - Contrôle, dans un seul `execute_office_js`, avant toute suppression : lire l'ancien contenu avec `lire` et le nouveau avec `lireNouveau`, les passer par `enTexte`, puis appeler `controle(source, nouveau)`, où `source` est l'ancien contenu, plus le texte d'avant s'il y en a un.
-  - `manquants` : chaque repère est soit une correction voulue, à citer dans le compte rendu, soit un oubli, à réparer avant d'aller plus loin.
+  - `manquants` : chaque repère est soit une correction voulue (langue, ou fait vérifié avec sa source), à citer dans le compte rendu, soit un oubli, à réparer avant d'aller plus loin.
   - `ajoutes` : chaque repère absent de la source est soit une correction voulue, à citer aussi, soit une invention, à retirer.
   - `tracesIA` sur les paragraphes de `lireNouveau` doit rendre `residus` et `parties` vides. Sinon, corriger le passage : Markdown, caractère invisible ou espace de collage.
   - Un nouveau texte de moins de 90 % des mots d'origine signale un oubli, sauf si l'étape 2 a retiré des doublons ou des étiquettes.
@@ -129,6 +137,7 @@ Sans texte d'avant, si `tracesIA` signale la cible, demander une fois par conver
 - Pour une partie longue, ou au moindre doute sur le rendu, appeler `verify_doc_visual` avec `page_hint` sur la partie. Dans Word pour le web, où il n'existe pas, relire les styles et les polices par script.
 - Relire le début et la fin de la zone : ni paragraphe vide en trop, ni doublon, et le titre d'ancrage intact.
 - Si la partie finit le document, Word garde un paragraphe vide que `delete()` ne retire pas. Supprimer alors la plage qui va de la fin du dernier paragraphe à la fin du vide : `dernier.getRange("Content").getRange("End").expandTo(vide.getRange("Whole")).delete()`.
+- Corriger maintenant, signets retirés, les erreurs de fait vérifiées dans les titres existants : `titre.search("1847").getFirst().insertText("1947", "Replace")` garde le style et la numérotation. Si le document a un sommaire, dire à l'utilisateur de le mettre à jour (clic droit, **Mettre à jour les champs**).
 - Vérifier qu'il ne reste ni `RcAncre`, ni `RcAncien` : `signet(nom)` doit rendre `isNullObject` pour les deux. N'écrire dans le document aucune note sur le travail, y compris dans un commentaire ou une propriété.
 - Si un appel est interrompu ou si l'utilisateur signale une erreur, relire l'état réel du document avant de refaire quoi que ce soit : ne jamais relancer un script d'insertion sans vérifier qu'il n'a pas déjà été appliqué. Si l'utilisateur a annulé, repartir de l'état actuel. Si le travail s'arrête en route, retirer le tampon et les signets `RcAncre` et `RcAncien`.
 - Ne pas toucher au texte que l'utilisateur écrit hors de la cible. S'il modifie la cible pendant le travail, s'arrêter, relire et le prévenir.
@@ -140,8 +149,9 @@ Un message court, en français, en puces à libellé gras, sans tableau et sans 
 - **Sous-parties** : les sous-titres créés, en liens de navigation vers le document ;
 - **Regroupements** : ce qui a été déplacé ou rapproché ;
 - **Listes** : les énumérations mises en puces ;
-- **À vérifier** : les corrections incertaines, citées (« des schtuk » → *Stück*), et les faits douteux laissés tels quels, avec la correction probable ;
-- **Titres** : les erreurs repérées, non corrigées, et les faux titres passés en style de titre ;
+- **Faits corrigés** : chaque date, nom ou chiffre changé, titres compris, sous la forme « 1847 → 1947 », avec un lien vers la source ;
+- **À vérifier** : les faits douteux laissés tels quels et la raison (sources en désaccord, rien trouvé, recherche indisponible, citation), et les mots mal entendus corrigés (« des schtuk » → *Stück*) ;
+- **Titres** : les faux titres passés en style de titre ;
 - **Contrôle** : le nombre de mots avant et après, les repères retrouvés (ex. 42 sur 42), aucun repère ajouté, et les éléments conservés (tableaux, images, notes, liens).
 
 Si l'utilisateur veut revenir à l'ancien texte : Ctrl+Z, l'historique des versions ou sa copie. À défaut, réinsérer le texte lu à l'étape 1, encore présent dans la conversation, en prévenant que la mise en forme d'origine n'y est pas.

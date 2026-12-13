@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 1.4.0 (2026-12-13)
+
+- Les dates, prénoms, noms, titres d'œuvres et chiffres faux sont maintenant corrigés dans le document, titres compris, au lieu d'être seulement signalés. Chaque correction demande deux sources concordantes trouvées sur le web et figure dans le compte rendu avec sa source.
+- Un fait que le skill n'a pas pu vérifier reste tel quel et vous est signalé.
+
 ## 1.3.0 (2026-12-13)
 
 - « Qu'est-ce que ChatGPT a changé dans cette partie ? » : le skill repère ce qu'une IA a changé, ajouté ou perdu dans un cours. Avec une version plus ancienne jointe au chat, il repart de vos notes au lieu de réécrire la réécriture.
