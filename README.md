@@ -1,12 +1,23 @@
-<h1 align="center">restructurer-cours</h1>
+<h1 align="center">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/images/accueil-mobile-fixe.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/accueil-fixe.svg">
+    <source media="(max-width: 600px) and (prefers-color-scheme:dark)" srcset="docs/images/accueil-mobile-sombre.svg">
+    <source media="(max-width: 600px)" srcset="docs/images/accueil-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/accueil-sombre.svg">
+    <img src="docs/images/accueil.svg" width="100%" alt="restructurer-cours : vos notes de cours remises au propre dans Word, sans perdre une idée. Des notes tapées vite deviennent une page structurée, et leurs 15 dates, noms et chiffres surlignés s'y retrouvent tous.">
+  </picture>
+</h1>
 
 <p align="center">
-  Un skill Claude qui remet au propre vos notes de cours, directement dans Word,<br>
-  sans supprimer une seule idée.
+  <a href="https://github.com/a12-shift/restructurer-cours/releases/latest/download/restructurer-cours.zip"><img src="docs/images/telecharger.svg" height="50" alt="Télécharger le skill (restructurer-cours.zip)"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/a12-shift/restructurer-cours/releases/latest/download/restructurer-cours.zip"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-restructurer--cours.zip-0F4761?style=for-the-badge" alt="Télécharger restructurer-cours.zip"></a>
+  <a href="docs/installation.md">Installation</a> ·
+  <a href="docs/fonctionnement.md">Fonctionnement</a> ·
+  <a href="docs/depannage.md">Dépannage</a> ·
+  <a href="CHANGELOG.md">Nouveautés</a>
 </p>
 
 <p align="center">
@@ -15,11 +26,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/a12-shift/restructurer-cours?label=licence&color=0F4761" alt="Licence MIT"></a>
 </p>
 
-<p align="center">
-  <img src="docs/images/avant-apres.png" alt="À gauche, des notes de cours tapées vite, sans majuscules ni structure. À droite, la même séance dans Word, avec des sous-titres, des puces, les notions en gras et les noms en italique." width="900">
-</p>
+Un skill Claude qui restructure vos notes de cours directement dans Word. Sur l'exemple ci-dessus, les 15 repères des notes (dates, noms, chiffres, mots en capitales) sont tous dans la version finale, et rien n'a été ajouté.
 
-Sur cet exemple, les 15 repères des notes (noms, dates, chiffres) sont tous dans la version finale, et rien n'a été ajouté.
+<details>
+<summary>Lire les deux pages côte à côte</summary>
+<br>
+<img src="docs/images/avant-apres.png" alt="À gauche, des notes de cours tapées vite, sans majuscules ni structure. À droite, la même séance dans Word, avec des sous-titres, des puces, les notions en gras et les noms en italique." width="100%">
+</details>
 
 ## Ce qu'il fait
 
@@ -54,7 +67,16 @@ Le [guide d'installation](docs/installation.md) détaille chaque étape, la mise
 | « Fais de même pour la séance suivante » | la partie d'après, avec les mêmes choix |
 | « Qu'est-ce que ChatGPT a changé dans ce chapitre ? » | un repérage dans le chat, sans toucher au document |
 
-La dernière demande sert quand un cours est déjà passé par une IA. En comparant trois cours avant et après leur réécriture par un chatbot, j'ai compté 174 repères perdus sur 876, dont 33 citations de plus de huit mots. Si vous joignez une version plus ancienne du cours, le skill retrouve ce qui a disparu et repart de vos notes. La méthode et ses limites sont dans [Fonctionnement](docs/fonctionnement.md).
+## Si une IA est déjà passée dans votre cours
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/reperes-sombre.svg">
+  <img src="docs/images/reperes.svg" width="100%" alt="Trois cours de licence réécrits par un chatbot : 702 repères conservés, 174 perdus.">
+</picture>
+
+Un carré, un repère : une date, un nom, un chiffre ou une citation. En comparant trois cours avant et après leur réécriture par un chatbot, j'ai compté 174 repères perdus sur 876, dont 33 citations de plus de huit mots.
+
+Demandez « Qu'est-ce que ChatGPT a changé dans ce chapitre ? ». Si vous joignez une version plus ancienne du cours, le skill retrouve ce qui a disparu et repart de vos notes. La méthode et ses limites sont dans [Fonctionnement](docs/fonctionnement.md#le-repérage-des-passages-dia).
 
 ## Rien de caché dans votre fichier
 
